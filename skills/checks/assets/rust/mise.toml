@@ -1,0 +1,3 @@
+cargo-nextest = "0.9.152"
+cargo-shear = "1.14.1"
+cargo-deny = "0.22.3"

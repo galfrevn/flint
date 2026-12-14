@@ -1,0 +1,17 @@
+{
+  "name": "flint",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "tsc && oxlint --deny-warnings && oxfmt --check && knip && bun skills/checks/assets/scripts/naming.ts && bin/flint validate",
+    "format": "oxfmt",
+    "test": "bun test ./tests/runners.ts ./tests/guard.ts ./tests/validate.ts ./tests/support.ts ./tests/lint.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "knip": "^6.56.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "typescript": "^7.0.2"
+  }
+}

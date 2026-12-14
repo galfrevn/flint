@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "jsPlugins": ["./skills/checks/assets/scripts/lint.ts"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "rules": {
+    "no-unused-vars": "error",
+    "no-warning-comments": "error",
+    "no-explicit-any": "error",
+    "id-length": [
+      "error",
+      {
+        "min": 2,
+        "exceptions": ["_"]
+      }
+    ],
+    "flint/no-comments": "error",
+    "flint/unabbreviated": "error"
+  }
+}

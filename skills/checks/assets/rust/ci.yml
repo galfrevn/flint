@@ -1,0 +1,37 @@
+name: rust
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd
+
+      - run: rustup show active-toolchain || rustup toolchain install
+
+      - run: cargo fmt --all --check
+
+      - run: cargo clippy --all-targets --locked -- -D warnings
+
+      - run: cargo nextest run --locked
+
+      - run: cargo shear
+
+      - if: hashFiles('deny.toml') != ''
+        run: cargo deny check

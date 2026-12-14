@@ -1,0 +1,8 @@
+{
+  "name": "flint",
+  "version": "0.1.0",
+  "description": "Personal agent toolkit: code conventions, checks moved into lint and CI, agent delegation and multi-vendor swarms, a curated Rust toolchain.",
+  "author": { "name": "galfrevn" },
+  "repository": "https://github.com/galfrevn/flint",
+  "keywords": ["skills", "agents", "swarm", "oxlint", "rust"]
+}

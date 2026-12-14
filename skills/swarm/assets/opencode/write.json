@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "automations": false,
+  "policies": [
+    { "action": "tool.use", "resource": "generate_image", "effect": "deny" },
+    { "action": "tool.use", "resource": "generate_video", "effect": "deny" },
+    { "action": "tool.use", "resource": "question", "effect": "deny" },
+    { "action": "tool.use", "resource": "subagent", "effect": "deny" },
+    { "action": "tool.use", "resource": "skill", "effect": "deny" }
+  ],
+  "permission": {
+    "bash": {
+      "*": "allow",
+      "git push*": "deny",
+      "git rebase*": "deny",
+      "git reset --hard*": "deny",
+      "git checkout main*": "deny",
+      "git switch main*": "deny",
+      "git worktree*": "deny",
+      "npm *": "deny",
+      "npx *": "deny",
+      "pnpm *": "deny",
+      "yarn *": "deny"
+    },
+    "edit": "allow"
+  }
+}

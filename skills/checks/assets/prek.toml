@@ -1,0 +1,54 @@
+default_install_hook_types = ["pre-commit", "commit-msg"]
+
+[[repos]]
+repo = "builtin"
+hooks = [
+  { id = "trailing-whitespace" },
+  { id = "end-of-file-fixer" },
+  { id = "mixed-line-ending", args = ["--fix=lf"] },
+  { id = "check-merge-conflict" },
+  { id = "check-added-large-files", args = ["--maxkb=512"] },
+  { id = "detect-private-key" },
+  { id = "check-json", exclude = '^tsconfig\.json$' },
+  { id = "check-toml" },
+  { id = "check-yaml" },
+  { id = "check-commit-trailers", args = ["--deny", "Co-authored-by"], stages = ["commit-msg"] },
+  { id = "deny-pattern", name = "commit message in lowercase english, no tool credit", args = ['[^\x00-\x7F]', '^[^#]*[A-Z]', '(?i)generated with'], stages = ["commit-msg"] },
+]
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "committed"
+name = "conventional commit"
+language = "system"
+entry = "committed --no-merge-commit --commit-file"
+stages = ["commit-msg"]
+
+[[repos.hooks]]
+id = "naming"
+name = "one lowercase word per file and folder"
+language = "system"
+entry = "bun scripts/naming.ts"
+
+[[repos.hooks]]
+id = "oxfmt"
+name = "oxfmt"
+language = "system"
+entry = "bunx oxfmt --no-error-on-unmatched-pattern"
+types_or = ["ts", "tsx", "javascript", "jsx", "json"]
+
+[[repos.hooks]]
+id = "oxlint"
+name = "oxlint"
+language = "system"
+entry = "bunx oxlint --deny-warnings"
+types_or = ["ts", "tsx", "javascript", "jsx"]
+
+[[repos.hooks]]
+id = "typos"
+name = "typos"
+language = "system"
+entry = "typos --force-exclude"
+types = ["text"]

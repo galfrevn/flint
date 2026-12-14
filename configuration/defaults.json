@@ -1,0 +1,68 @@
+{
+  "$schema": "./schema.json",
+  "budget": 25,
+  "escalation": ["senior", "principal"],
+  "roles": {
+    "worker": {
+      "runner": "opencode",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash",
+      "access": "write"
+    },
+    "senior": {
+      "runner": "opencode",
+      "model": "openrouter/deepseek/deepseek-v4-pro",
+      "access": "write"
+    },
+    "principal": {
+      "runner": "opencode",
+      "model": "openrouter/openai/gpt-6.1-terra",
+      "access": "write"
+    },
+    "reviewer": {
+      "runner": "opencode",
+      "model": "openrouter/openai/gpt-6.2-sol",
+      "access": "read"
+    },
+    "auditor": {
+      "runner": "codex",
+      "model": "gpt-6-luna",
+      "effort": "high",
+      "access": "read"
+    },
+    "judge": {
+      "runner": "claude",
+      "model": "opus",
+      "effort": "high",
+      "access": "read"
+    }
+  },
+  "prices": {
+    "openrouter/deepseek/deepseek-v4.1-flash": {
+      "input": 0.05,
+      "output": 0.48
+    },
+    "openrouter/deepseek/deepseek-v4-pro": {
+      "input": 0.55,
+      "output": 1.54
+    },
+    "openrouter/openai/gpt-6.1-terra": {
+      "input": 1,
+      "output": 5
+    },
+    "openrouter/openai/gpt-6.2-sol": {
+      "input": 2,
+      "output": 10
+    }
+  },
+  "panels": {
+    "arena": ["claude:fable", "claude:opus", "principal"],
+    "interrogate": ["claude:opus", "reviewer", "auditor"],
+    "judge": ["reviewer", "auditor", "judge"]
+  },
+  "guard": {
+    "rebase": true,
+    "forcePush": true,
+    "skipHooks": true,
+    "packageManager": "lockfile"
+  }
+}

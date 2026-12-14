@@ -1,0 +1,500 @@
+{
+  "checked": "2026-12-14",
+  "tools": [
+    {
+      "name": "oxlint",
+      "category": "javascript",
+      "repository": "oxc-project/oxc",
+      "version": "1.98.0",
+      "purpose": "JS/TS linter",
+      "replaces": "ESLint",
+      "evidence": "50-100x faster than ESLint",
+      "source": "https://github.com/oxc-project/bench-linter",
+      "pick": "lint",
+      "registry": {
+        "kind": "npm",
+        "package": "oxlint"
+      }
+    },
+    {
+      "name": "oxfmt",
+      "category": "javascript",
+      "repository": "oxc-project/oxc",
+      "version": "0.83.0",
+      "purpose": "Prettier-compatible formatter, sorts imports and Tailwind classes",
+      "replaces": "Prettier",
+      "evidence": "73-87x faster than Prettier on large repos; pre-1.0",
+      "source": "https://github.com/oxc-project/bench-formatter",
+      "pick": "format",
+      "registry": {
+        "kind": "npm",
+        "package": "oxfmt"
+      }
+    },
+    {
+      "name": "tsgolint",
+      "category": "javascript",
+      "repository": "oxc-project/tsgolint",
+      "version": "7.0.2009",
+      "purpose": "Type-aware rules for oxlint --type-aware",
+      "replaces": "typescript-eslint",
+      "evidence": "10-20x faster; 61 of 63 rules",
+      "source": "https://github.com/oxc-project/tsgolint",
+      "registry": {
+        "kind": "npm",
+        "package": "oxlint-tsgolint"
+      },
+      "language": "go"
+    },
+    {
+      "name": "typescript",
+      "category": "javascript",
+      "repository": "microsoft/TypeScript",
+      "version": "7.0.2",
+      "purpose": "Native type checker (tsgo)",
+      "replaces": "tsc 5.x",
+      "evidence": "stable; tsrs (Rust port) is still a release candidate",
+      "source": "https://www.npmjs.com/package/typescript",
+      "pick": "typecheck",
+      "registry": {
+        "kind": "npm",
+        "package": "typescript"
+      },
+      "language": "go"
+    },
+    {
+      "name": "bun",
+      "category": "javascript",
+      "repository": "oven-sh/bun",
+      "version": "1.4.5",
+      "purpose": "Runtime, package manager, test runner",
+      "replaces": "Node, npm, Jest",
+      "evidence": "core rewritten in Rust",
+      "source": "https://github.com/oven-sh/bun",
+      "pick": "runtime"
+    },
+    {
+      "name": "biome",
+      "category": "javascript",
+      "repository": "biomejs/biome",
+      "version": "2.6.11",
+      "purpose": "Linter and formatter for JS, CSS, JSON, HTML, Markdown, YAML",
+      "replaces": "ESLint + Prettier",
+      "evidence": "about 25x faster than Prettier",
+      "source": "https://github.com/biomejs/benchmark"
+    },
+    {
+      "name": "rolldown",
+      "category": "javascript",
+      "repository": "rolldown/rolldown",
+      "version": "1.5.0",
+      "purpose": "Bundler behind Vite 8",
+      "replaces": "Rollup, esbuild",
+      "evidence": "10-30x faster than Rollup",
+      "source": "https://rolldown.rs/guide/introduction",
+      "pick": "bundle"
+    },
+    {
+      "name": "vite",
+      "category": "javascript",
+      "repository": "vitejs/vite",
+      "version": "8.4.3",
+      "purpose": "Dev server and build on Rolldown",
+      "replaces": "webpack",
+      "registry": {
+        "kind": "npm",
+        "package": "vite"
+      },
+      "language": "typescript"
+    },
+    {
+      "name": "tsdown",
+      "category": "javascript",
+      "repository": "rolldown/tsdown",
+      "version": "0.23.10",
+      "purpose": "Library bundler with .d.ts",
+      "replaces": "tsup",
+      "registry": {
+        "kind": "npm",
+        "package": "tsdown"
+      },
+      "language": "typescript"
+    },
+    {
+      "name": "lightningcss",
+      "category": "javascript",
+      "repository": "parcel-bundler/lightningcss",
+      "version": "1.33.0",
+      "purpose": "CSS parser, transformer, minifier",
+      "replaces": "cssnano, PostCSS, autoprefixer",
+      "evidence": "4.16 ms vs 544.8 ms (cssnano) on bootstrap-4.css",
+      "source": "https://github.com/parcel-bundler/lightningcss"
+    },
+    {
+      "name": "knip",
+      "category": "javascript",
+      "repository": "webpro-nl/knip",
+      "version": "6.56.0",
+      "purpose": "Unused files, exports and dependencies",
+      "replaces": "",
+      "registry": {
+        "kind": "npm",
+        "package": "knip"
+      },
+      "language": "typescript"
+    },
+    {
+      "name": "ruff",
+      "category": "python",
+      "repository": "astral-sh/ruff",
+      "version": "0.17.7",
+      "purpose": "Linter and formatter",
+      "replaces": "Flake8, Black, isort",
+      "evidence": "10-100x faster than Flake8 and Black",
+      "source": "https://github.com/astral-sh/ruff",
+      "pick": "lint python"
+    },
+    {
+      "name": "uv",
+      "category": "python",
+      "repository": "astral-sh/uv",
+      "version": "0.13.15",
+      "purpose": "Packages, projects, Python versions",
+      "replaces": "pip, poetry, pyenv",
+      "evidence": "10-100x faster than pip",
+      "source": "https://github.com/astral-sh/uv/blob/main/BENCHMARKS.md",
+      "pick": "packages python"
+    },
+    {
+      "name": "ty",
+      "category": "python",
+      "repository": "astral-sh/ty",
+      "version": "1.4.0",
+      "purpose": "Type checker and LSP",
+      "replaces": "mypy, Pyright",
+      "evidence": "10-100x faster than mypy and Pyright",
+      "source": "https://github.com/astral-sh/ty",
+      "pick": "typecheck python"
+    },
+    {
+      "name": "rust",
+      "category": "rust",
+      "repository": "rust-lang/rust",
+      "version": "1.100.1",
+      "purpose": "Toolchain",
+      "replaces": "",
+      "source": "https://github.com/rust-lang/rust/releases",
+      "pick": "toolchain"
+    },
+    {
+      "name": "cargo-nextest",
+      "category": "rust",
+      "repository": "nextest-rs/nextest",
+      "version": "0.9.152",
+      "purpose": "Test runner",
+      "replaces": "cargo test",
+      "evidence": "up to 3.38x faster than cargo test",
+      "source": "https://nexte.st/docs/benchmarks",
+      "pick": "test"
+    },
+    {
+      "name": "cargo-shear",
+      "category": "rust",
+      "repository": "Boshen/cargo-shear",
+      "version": "1.14.1",
+      "purpose": "Unused and misplaced dependencies, with --fix",
+      "replaces": "cargo-machete, cargo-udeps",
+      "pick": "unused dependencies"
+    },
+    {
+      "name": "cargo-deny",
+      "category": "rust",
+      "repository": "EmbarkStudios/cargo-deny",
+      "version": "0.22.3",
+      "purpose": "License, advisory, ban and source policy",
+      "replaces": "cargo-audit",
+      "pick": "dependency policy"
+    },
+    {
+      "name": "cargo-binstall",
+      "category": "rust",
+      "repository": "cargo-bins/cargo-binstall",
+      "version": "1.30.0",
+      "purpose": "Installs prebuilt binaries",
+      "replaces": "cargo install"
+    },
+    {
+      "name": "bacon",
+      "category": "rust",
+      "repository": "Canop/bacon",
+      "version": "3.27.0",
+      "purpose": "Background check and test watcher",
+      "replaces": "cargo-watch"
+    },
+    {
+      "name": "cargo-semver-checks",
+      "category": "rust",
+      "repository": "obi1kenobi/cargo-semver-checks",
+      "version": "0.52.0",
+      "purpose": "API semver break detection",
+      "replaces": "manual review"
+    },
+    {
+      "name": "release-plz",
+      "category": "rust",
+      "repository": "release-plz/release-plz",
+      "version": "0.5.0",
+      "purpose": "Release PRs and crate publishing",
+      "replaces": "manual releases"
+    },
+    {
+      "name": "prek",
+      "category": "hygiene",
+      "repository": "j178/prek",
+      "version": "0.6.1",
+      "purpose": "Git hook manager, reads prek.toml or pre-commit YAML",
+      "replaces": "pre-commit, lefthook, husky",
+      "evidence": "3.4x less overhead with one no-op hook, 24x tuned",
+      "source": "https://prek.j178.dev/benchmark",
+      "pick": "hooks"
+    },
+    {
+      "name": "committed",
+      "category": "hygiene",
+      "repository": "crate-ci/committed",
+      "version": "1.1.12",
+      "purpose": "Commit message linter",
+      "replaces": "commitlint",
+      "evidence": "single binary, no node_modules",
+      "source": "https://github.com/crate-ci/committed",
+      "pick": "commit lint"
+    },
+    {
+      "name": "typos",
+      "category": "hygiene",
+      "repository": "crate-ci/typos",
+      "version": "1.53.0",
+      "purpose": "Spell checker for code",
+      "replaces": "codespell, cspell",
+      "evidence": "low false positives on identifiers",
+      "source": "https://github.com/crate-ci/typos",
+      "pick": "spelling"
+    },
+    {
+      "name": "zizmor",
+      "category": "hygiene",
+      "repository": "zizmorcore/zizmor",
+      "version": "1.33.1",
+      "purpose": "Security linter for GitHub Actions",
+      "replaces": "manual review",
+      "evidence": "only Rust linter for Actions",
+      "source": "https://github.com/zizmorcore/zizmor",
+      "pick": "actions lint"
+    },
+    {
+      "name": "rumdl",
+      "category": "hygiene",
+      "repository": "rvben/rumdl",
+      "version": "0.4.2",
+      "purpose": "Markdown linter and formatter",
+      "replaces": "markdownlint",
+      "evidence": "10.2-12.5x faster than markdownlint",
+      "source": "https://rumdl.dev/benchmarks",
+      "pick": "markdown"
+    },
+    {
+      "name": "tombi",
+      "category": "hygiene",
+      "repository": "tombi-toml/tombi",
+      "version": "1.12.0",
+      "purpose": "TOML formatter, linter, LSP",
+      "replaces": "taplo (no release since May 2025)",
+      "pick": "toml"
+    },
+    {
+      "name": "ast-grep",
+      "category": "hygiene",
+      "repository": "ast-grep/ast-grep",
+      "version": "0.51.4",
+      "purpose": "Structural search, lint and rewrite",
+      "replaces": "grep and sed codemods",
+      "pick": "structural lint"
+    },
+    {
+      "name": "lychee",
+      "category": "hygiene",
+      "repository": "lycheeverse/lychee",
+      "version": "0.24.2",
+      "purpose": "Link checker",
+      "replaces": "markdown-link-check"
+    },
+    {
+      "name": "mise",
+      "category": "hygiene",
+      "repository": "jdx/mise",
+      "version": "2026.12.8",
+      "purpose": "Pins tool versions, env vars and tasks",
+      "replaces": "asdf, nvm, pyenv, Volta",
+      "pick": "toolchain manager"
+    },
+    {
+      "name": "just",
+      "category": "hygiene",
+      "repository": "casey/just",
+      "version": "1.59.0",
+      "purpose": "Command runner",
+      "replaces": "make"
+    },
+    {
+      "name": "git-cliff",
+      "category": "hygiene",
+      "repository": "orhun/git-cliff",
+      "version": "2.14.2",
+      "purpose": "Changelog from conventional commits",
+      "replaces": "conventional-changelog"
+    },
+    {
+      "name": "ripgrep",
+      "category": "cli",
+      "repository": "BurntSushi/ripgrep",
+      "version": "16.0.0",
+      "purpose": "Search",
+      "replaces": "grep, ag",
+      "evidence": "3.34x faster than git grep -P on the Linux kernel",
+      "source": "https://github.com/BurntSushi/ripgrep"
+    },
+    {
+      "name": "fd",
+      "category": "cli",
+      "repository": "sharkdp/fd",
+      "version": "10.5.2",
+      "purpose": "Find files",
+      "replaces": "find",
+      "evidence": "23x faster than find -iregex",
+      "source": "https://github.com/sharkdp/fd"
+    },
+    {
+      "name": "sd",
+      "category": "cli",
+      "repository": "chmln/sd",
+      "version": "1.1.0",
+      "purpose": "Find and replace",
+      "replaces": "sed",
+      "evidence": "2.35x and 11.93x faster than sed",
+      "source": "https://github.com/chmln/sd"
+    },
+    {
+      "name": "bat",
+      "category": "cli",
+      "repository": "sharkdp/bat",
+      "version": "0.27.0",
+      "purpose": "Pager with syntax highlighting",
+      "replaces": "cat"
+    },
+    {
+      "name": "eza",
+      "category": "cli",
+      "repository": "eza-community/eza",
+      "version": "0.23.5",
+      "purpose": "Listing",
+      "replaces": "ls"
+    },
+    {
+      "name": "zoxide",
+      "category": "cli",
+      "repository": "ajeetdsouza/zoxide",
+      "version": "0.11.0",
+      "purpose": "Smarter cd",
+      "replaces": "cd, autojump"
+    },
+    {
+      "name": "delta",
+      "category": "cli",
+      "repository": "dandavison/delta",
+      "version": "0.23.0",
+      "purpose": "Git pager",
+      "replaces": "diff"
+    },
+    {
+      "name": "difftastic",
+      "category": "cli",
+      "repository": "Wilfred/difftastic",
+      "version": "0.72.0",
+      "purpose": "Syntax-aware diff",
+      "replaces": "diff"
+    },
+    {
+      "name": "hyperfine",
+      "category": "cli",
+      "repository": "sharkdp/hyperfine",
+      "version": "2.0.0",
+      "purpose": "Benchmarking",
+      "replaces": "time"
+    },
+    {
+      "name": "tokei",
+      "category": "cli",
+      "repository": "XAMPPRocky/tokei",
+      "version": "15.0.0",
+      "purpose": "Line counts",
+      "replaces": "cloc"
+    },
+    {
+      "name": "watchexec",
+      "category": "cli",
+      "repository": "watchexec/watchexec",
+      "version": "2.9.1",
+      "purpose": "Run on file change",
+      "replaces": "entr, nodemon"
+    },
+    {
+      "name": "jj",
+      "category": "cli",
+      "repository": "jj-vcs/jj",
+      "version": "0.48.0",
+      "purpose": "Version control on git repositories",
+      "replaces": "git CLI"
+    },
+    {
+      "name": "dust",
+      "category": "cli",
+      "repository": "bootandy/dust",
+      "version": "1.2.8",
+      "purpose": "Disk usage",
+      "replaces": "du"
+    },
+    {
+      "name": "xh",
+      "category": "cli",
+      "repository": "ducaale/xh",
+      "version": "0.26.3",
+      "purpose": "HTTP client",
+      "replaces": "HTTPie, curl"
+    },
+    {
+      "name": "codex",
+      "category": "agents",
+      "repository": "openai/codex",
+      "version": "0.177.4",
+      "purpose": "OpenAI coding agent",
+      "replaces": ""
+    },
+    {
+      "name": "goose",
+      "category": "agents",
+      "repository": "aaif-goose/goose",
+      "version": "1.63.0",
+      "purpose": "Open source agent",
+      "replaces": ""
+    },
+    {
+      "name": "opencode",
+      "category": "agents",
+      "repository": "sst/opencode",
+      "version": "2.5.1",
+      "purpose": "Multi-provider coding agent",
+      "replaces": "",
+      "language": "typescript"
+    }
+  ]
+}

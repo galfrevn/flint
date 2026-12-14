@@ -1,0 +1,11 @@
+{
+  "name": "flint",
+  "owner": { "name": "galfrevn" },
+  "plugins": [
+    {
+      "name": "flint",
+      "source": "./",
+      "description": "Personal agent toolkit: conventions, checks, delegation, swarm, toolchain."
+    }
+  ]
+}

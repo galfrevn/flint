@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd
+
+      - run: bun install --frozen-lockfile
+
+      - name: hooks on every file
+        run: prek run --all-files
+
+      - name: commit messages
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: committed "$BASE..$HEAD"
+
+      - run: bun run lint
+
+      - run: bun run test
+
+      - name: plugin manifest
+        run: bunx @anthropic-ai/claude-code plugin validate .
+
+      - name: workflow security
+        run: zizmor --offline .github/workflows

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "flint configuration",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "budget": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Dollars a repository may spend before flint refuses to start a run."
+    },
+    "escalation": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Roles to try, in order, after two failed worker runs."
+    },
+    "roles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["runner", "model", "access"],
+        "properties": {
+          "runner": {
+            "enum": ["opencode", "codex", "claude"]
+          },
+          "model": {
+            "type": "string"
+          },
+          "access": {
+            "enum": ["read", "write"]
+          },
+          "effort": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "prices": {
+      "type": "object",
+      "description": "Dollars per million tokens, for runners that report tokens but not cost.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["input", "output"],
+        "properties": {
+          "input": {
+            "type": "number"
+          },
+          "output": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "guard": {
+      "type": "object",
+      "properties": {
+        "rebase": {
+          "type": "boolean"
+        },
+        "forcePush": {
+          "type": "boolean"
+        },
+        "skipHooks": {
+          "type": "boolean"
+        },
+        "packageManager": {
+          "enum": ["lockfile", "bun", "off"]
+        }
+      }
+    },
+    "panels": {
+      "type": "object",
+      "description": "Seats for multi-model skills. 'claude:<model>' is a Claude Code subagent; any other entry is a flint role.",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
