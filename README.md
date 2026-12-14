@@ -39,12 +39,12 @@ This links `rules/*.md` into `~/.claude/rules`, every skill into `~/.agents/skil
 2. `~/.config/flint/configuration.json`
 3. `flint.json` at the root of the current repository
 
-Example: a stronger default worker, and a new read-only role on codex. Model names are the ones each CLI lists (`opencode models`, codex's model picker).
+Example: a stronger default worker, and a new read-only role on codex. Model names are the ones each CLI lists (`opencode models`, codex's model picker). The defaults use opencode Go (`opencode-go/…`) and Claude Max (`claude`).
 
 ```json
 {
   "roles": {
-    "worker": { "model": "openrouter/deepseek/deepseek-v4-pro" },
+    "worker": { "model": "opencode-go/minimax-m4" },
     "terra": { "runner": "codex", "model": "gpt-5.6-terra", "access": "read" }
   },
   "prices": { "gpt-5.6-terra": { "input": 1, "output": 5 } }

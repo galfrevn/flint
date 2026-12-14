@@ -5,28 +5,28 @@
   "roles": {
     "worker": {
       "runner": "opencode",
-      "model": "openrouter/deepseek/deepseek-v4.1-flash",
+      "model": "opencode-go/deepseek-v4.1-flash",
       "access": "write"
     },
     "senior": {
       "runner": "opencode",
-      "model": "openrouter/deepseek/deepseek-v4-pro",
+      "model": "opencode-go/minimax-m4",
       "access": "write"
     },
     "principal": {
-      "runner": "opencode",
-      "model": "openrouter/openai/gpt-6.1-terra",
+      "runner": "claude",
+      "model": "opus",
+      "effort": "high",
       "access": "write"
     },
     "reviewer": {
       "runner": "opencode",
-      "model": "openrouter/openai/gpt-6.2-sol",
+      "model": "opencode-go/gemini-4-argon",
       "access": "read"
     },
     "auditor": {
-      "runner": "codex",
-      "model": "gpt-6-luna",
-      "effort": "high",
+      "runner": "opencode",
+      "model": "opencode-go/gpt-6-luna",
       "access": "read"
     },
     "judge": {
@@ -37,25 +37,25 @@
     }
   },
   "prices": {
-    "openrouter/deepseek/deepseek-v4.1-flash": {
-      "input": 0.05,
-      "output": 0.48
+    "opencode-go/deepseek-v4.1-flash": {
+      "input": 0.15,
+      "output": 0.6
     },
-    "openrouter/deepseek/deepseek-v4-pro": {
-      "input": 0.55,
-      "output": 1.54
+    "opencode-go/minimax-m4": {
+      "input": 0.8,
+      "output": 3.1
     },
-    "openrouter/openai/gpt-6.1-terra": {
-      "input": 1,
-      "output": 5
+    "opencode-go/gemini-4-argon": {
+      "input": 4,
+      "output": 20
     },
-    "openrouter/openai/gpt-6.2-sol": {
-      "input": 2,
-      "output": 10
+    "opencode-go/gpt-6-luna": {
+      "input": 0.1,
+      "output": 0.5
     }
   },
   "panels": {
-    "arena": ["claude:fable", "claude:opus", "principal"],
+    "arena": ["claude:fable", "claude:opus", "senior"],
     "interrogate": ["claude:opus", "reviewer", "auditor"],
     "judge": ["reviewer", "auditor", "judge"]
   },

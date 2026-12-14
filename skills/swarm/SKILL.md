@@ -30,14 +30,14 @@ Defaults live in `configuration/defaults.json`; `~/.config/flint/configuration.j
 
 | Role | Runner | Model | Access |
 | --- | --- | --- | --- |
-| `worker` | opencode | deepseek-v4.1-flash ($0.05 / $0.48 per 1M) | write |
-| `senior` | opencode | deepseek-v4-pro ($0.55 / $1.54) | write |
-| `principal` | opencode | gpt-6.1-terra ($1 / $5) | write |
-| `reviewer` | opencode | gpt-6.2-sol ($2 / $10) | read |
-| `auditor` | codex | gpt-6-luna, effort high | read |
+| `worker` | opencode | opencode-go/deepseek-v4.1-flash | write |
+| `senior` | opencode | opencode-go/minimax-m4 | write |
+| `principal` | claude | opus, effort high | write |
+| `reviewer` | opencode | opencode-go/gemini-4-argon | read |
+| `auditor` | opencode | opencode-go/gpt-6-luna | read |
 | `judge` | claude | opus, effort high | read |
 
-A role is `{ "runner", "model", "access", "effort"? }`. Add one in the configuration and it exists. Codex reports tokens but not dollars: add the model to `prices` to count it against the budget.
+A role is `{ "runner", "model", "access", "effort"? }`. Add one in the configuration and it exists. The defaults run on two subscriptions: opencode Go for the `opencode-go/` models and Claude Max for `claude`. Writers come from DeepSeek, MiniMax and Anthropic and the reviewer from Google, so no slice is reviewed by its own vendor, even after escalation. The ledger counts list prices: claude and opencode report a cost; codex reports tokens only, so add a codex model to `prices` to count it against the budget.
 
 ## Loop
 
